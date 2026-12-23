@@ -1,0 +1,6 @@
+{
+  "name": "The Monotheist Library",
+  "description": "A serene, ad-free Unicode Islamic digital library with trilingual Arabic, Urdu, and English reading, diacritic-insensitive search, footnotes, highlights, study notes, offline downloads, and an editable layered SVG cover studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

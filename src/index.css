@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="night"], [data-theme="night"] *));
+
+:root,
+[data-theme="day"] {
+  --bg-canvas: #f8f5ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1ece0;
+  --bg-elevated: #fdfcf9;
+  --bg-verse: #f3efe4;
+  --border-hairline: #e4dcc9;
+  --border-strong: #cfc4aa;
+  --text-primary: #1f2421;
+  --text-secondary: #535b55;
+  --text-muted: #697069;
+  --accent-primary: #1b4d3e;
+  --accent-primary-hover: #143b2f;
+  --accent-primary-soft: #e6efe9;
+  --accent-primary-text: #ffffff;
+  --accent-gold: #9a7024;
+  --accent-gold-soft: #f6efe0;
+  --highlight-bg: rgba(217, 179, 89, 0.34);
+  --highlight-text: #1f2421;
+  --danger: #99342b;
+  --danger-soft: #f9eae8;
+  --heading-color: #163d31;
+}
+
+[data-theme="sepia"] {
+  --bg-canvas: #f2e8d5;
+  --bg-surface: #faf3e3;
+  --bg-subtle: #e9dcc2;
+  --bg-elevated: #fdf8ec;
+  --bg-verse: #eadec6;
+  --border-hairline: #d9c9ab;
+  --border-strong: #c2b08d;
+  --text-primary: #2d2418;
+  --text-secondary: #5c4c38;
+  --text-muted: #726048;
+  --accent-primary: #1d4e3f;
+  --accent-primary-hover: #14392e;
+  --accent-primary-soft: #e2e8dc;
+  --accent-primary-text: #faf3e3;
+  --accent-gold: #8c6220;
+  --accent-gold-soft: #eee0c2;
+  --highlight-bg: rgba(201, 158, 69, 0.34);
+  --highlight-text: #2d2418;
+  --danger: #933229;
+  --danger-soft: #f2ddd7;
+  --heading-color: #183f33;
+}
+
+[data-theme="night"] {
+  --bg-canvas: #111513;
+  --bg-surface: #19201d;
+  --bg-subtle: #212a26;
+  --bg-elevated: #242e29;
+  --bg-verse: #1d2521;
+  --border-hairline: #2f3b35;
+  --border-strong: #42524a;
+  --text-primary: #f2eee4;
+  --text-secondary: #cbc7ba;
+  --text-muted: #a1a59b;
+  --accent-primary: #5eb89b;
+  --accent-primary-hover: #74c9ad;
+  --accent-primary-soft: #1d362e;
+  --accent-primary-text: #0c1411;
+  --accent-gold: #dbb768;
+  --accent-gold-soft: #312918;
+  --highlight-bg: rgba(208, 170, 92, 0.24);
+  --highlight-text: #f7f1e1;
+  --danger: #e88479;
+  --danger-soft: #351f1c;
+  --heading-color: #90d5bd;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Inter', 'Noto Naskh Arabic', 'Amiri', 'Noto Nastaliq Urdu', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Inter', 'Noto Naskh Arabic', 'Amiri', 'Noto Nastaliq Urdu', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  option {
+    font-family: 'Inter', 'Noto Naskh Arabic', 'Amiri', 'Noto Nastaliq Urdu', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  select option {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    font-family: 'Inter', 'Noto Naskh Arabic', 'Amiri', 'Noto Nastaliq Urdu', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text-muted);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Switch theme colors cleanly in exact sync with zero staggered delay */
+html[data-theme-switching="true"] *,
+html[data-theme-switching="true"] *::before,
+html[data-theme-switching="true"] *::after {
+  transition: none !important;
+}
+
+/* Hide browser native search cancel icon so only our custom × button appears */
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.font-ui {
+  font-family: 'Inter', 'Noto Naskh Arabic', 'Amiri', 'Noto Nastaliq Urdu', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-reading-en {
+  font-family: 'Newsreader', 'Noto Naskh Arabic', 'Amiri', 'Noto Nastaliq Urdu', Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.font-reading-ar {
+  font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.font-reading-ur {
+  font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', 'Amiri', serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Search highlight marks inside Unicode snippets */
+mark.lib-highlight {
+  background-color: var(--highlight-bg);
+  color: var(--highlight-text);
+  border-radius: 4px;
+  padding: 0 3px;
+  font-weight: 600;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Slide-up animation for bottom sheets */
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInFast {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInFast 160ms ease-out;
+}

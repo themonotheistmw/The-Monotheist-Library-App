@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-23T00:00:00.000Z",
+  "books": [
+    {
+      "id": "book-al-mizan",
+      "titleEn": "The Balance of Exegesis",
+      "titleAr": "الميزان في تفسير القرآن",
+      "titleUr": "المیزان فی تفسیر القرآن",
+      "author": "Allamah Sayyid Muhammad Husayn Tabatabai",
+      "authorAr": "العلامة السيد محمد حسين الطباطبائي",
+      "century": "14th c. AH",
+      "category": "Tafsir",
+      "description": "A calm, thematic exegesis interpreting the Qur’an by the Qur’an, uniting linguistic clarity, philosophical depth, and spiritual reflection across twenty volumes.",
+      "coverColor": "#1B4D3E",
+      "coverAccent": "#C8A35F",
+      "languages": [
+        "ar",
+        "ur",
+        "en"
+      ],
+      "addedAt": "2026-12-18",
+      "volumes": [
+        {
+          "id": "vol-mizan-en-1",
+          "bookId": "book-al-mizan",
+          "number": 1,
+          "title": "Volume 1 — Al-Fatihah & Early Al-Baqarah",
+          "language": "en",
+          "sizeLabel": "1.4 MB offline",
+          "downloadedOffline": true,
+          "chapters": [
+            {
+              "id": "ch-fatiha-1",
+              "number": 1,
+              "title": "Surah Al-Fatihah: The Opening",
+              "arabicTitle": "سورة الفاتحة",
+              "subtitle": "On the Name of God, Universal Mercy, and the Straight Path",
+              "estimatedMinutes": 8,
+              "footnotes": [
+                {
+                  "id": "fn-1",
+                  "marker": "1",
+                  "text": "Classical lexicographers distinguish between the intensive form ar-Rahman (all-encompassing mercy in existence) and the attributive form ar-Rahim (persistent, perfecting mercy)."
+                },
+                {
+                  "id": "fn-2",
+                  "marker": "2",
+                  "text": "Literally \"Rabb\" denotes the master who nurtures and guides something gradually from potential toward its proper perfection."
+                }
+              ],
+              "blocks": [
+                {
+                  "id": "p-en-1",
+                  "type": "heading",
+                  "text": "The Opening Formula and Sacred Intention"
+                },
+                {
+                  "id": "p-en-v1",
+                  "type": "verse",
+                  "text": "In the name of God, the All-Merciful, the Ever-Merciful.",
+                  "verseArabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+                  "verseRef": "Qur’an 1:1"
+                },
+                {
+                  "id": "p-en-2",
+                  "type": "prose",
+                  "text": "Every purposeful undertaking begins by invoking the name that unites beauty and majesty. Ar-Rahman denotes the all-embracing mercy that encompasses every existent thing without exception, while Ar-Rahim signifies enduring mercy reserved for those who turn inward toward truth.",
+                  "footnoteIds": [
+                    "fn-1"
+                  ]
+                },
+                {
+                  "id": "p-en-3",
+                  "type": "prose",
+                  "text": "When the reader moves to \"All praise belongs exclusively to God, Lord of the worlds,\" every beauty observed in creation is returned to its singular source rather than dispersed across secondary causes.",
+                  "footnoteIds": [
+                    "fn-2"
+                  ]
+                },
+                {
+                  "id": "p-en-v2",
+                  "type": "verse",
+                  "text": "Guide us upon the straight path — the path of those upon whom You have bestowed grace.",
+                  "verseArabic": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+                  "verseRef": "Qur’an 1:6–7"
+                },
+                {
+                  "id": "p-en-4",
+                  "type": "prose",
+                  "text": "Guidance here is not merely informational; it is a living orientation of intellect and will. Even one who already walks the path asks for steadiness, depth, and liberation from subtle heedlessness."
+                }
+              ]
+            },
+            {
+              "id": "ch-fatiha-2",
+              "number": 2,
+              "title": "On Sincere Worship and Seeking Aid",
+              "arabicTitle": "إياك نعبد وإياك نستعين",
+              "subtitle": "Transition from third-person contemplation to direct address",
+              "estimatedMinutes": 6,
+              "footnotes": [
+                {
+                  "id": "fn-3",
+                  "marker": "1",
+                  "text": "In Arabic rhetoric, fronting the direct object (\"iyyaka\") establishes exclusivity: You alone we worship."
+                }
+              ],
+              "blocks": [
+                {
+                  "id": "p-en-2-1",
+                  "type": "heading",
+                  "text": "The Shift to Direct Address"
+                },
+                {
+                  "id": "p-en-2-2",
+                  "type": "prose",
+                  "text": "Having contemplated the names of God and the majesty of the Day of Reckoning, the heart rises from speaking about God to addressing Him directly in the second person. Worship and reliance thus become two wings of a single posture of humility.",
+                  "footnoteIds": [
+                    "fn-3"
+                  ]
+                },
+                {
+                  "id": "p-en-2-3",
+                  "type": "quote",
+                  "text": "To worship without seeking aid slips into quiet pride; to seek aid without worship falls into indolence. Placing them side by side keeps the traveler balanced."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vol-mizan-ar-1",
+          "bookId": "book-al-mizan",
+          "number": 1,
+          "title": "المجلد الأول — سورة الفاتحة",
+          "language": "ar",
+          "sizeLabel": "1.1 MB offline",
+          "downloadedOffline": true,
+          "chapters": [
+            {
+              "id": "ch-fatiha-ar-1",
+              "number": 1,
+              "title": "تفسير سورة الفاتحة",
+              "arabicTitle": "سورة الفاتحة",
+              "subtitle": "بيان معاني البسملة والرحمة الإلهية والهداية",
+              "estimatedMinutes": 7,
+              "footnotes": [
+                {
+                  "id": "fn-ar-1",
+                  "marker": "١",
+                  "text": "الرحمن صيغة مبالغة تدل على عموم الرحمة لجميع الموجودات في نشأة الخلق والرزق."
+                }
+              ],
+              "blocks": [
+                {
+                  "id": "p-ar-1",
+                  "type": "heading",
+                  "text": "في معنى بسم الله الرحمن الرحيم"
+                },
+                {
+                  "id": "p-ar-v1",
+                  "type": "verse",
+                  "text": "مطلع الكتاب العزيز الجامع لمقاصد التوحيد",
+                  "verseArabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+                  "verseRef": "الفاتحة ١–٢"
+                },
+                {
+                  "id": "p-ar-2",
+                  "type": "prose",
+                  "text": "الرَّحْمَةُ فِي اللُّغَةِ تَأَثُّرُ الْقَلْبِ عِنْدَ مُشَاهَدَةِ مَنْ يُرْجَى لَهُ الْخَيْرُ، وَإِذَا نُسِبَتْ إِلَى اللَّهِ تَعَالَى فَهِيَ إِرَادَةُ الْإِحْسَانِ وَالْإِفَاضَةِ عَلَى الْخَلْقِ مِنْ غَيْرِ نَقْصٍ وَلَا انْفِعَالٍ.",
+                  "footnoteIds": [
+                    "fn-ar-1"
+                  ]
+                },
+                {
+                  "id": "p-ar-3",
+                  "type": "prose",
+                  "text": "وَالْهِدَايَةُ إِلَى الصِّرَاطِ الْمُسْتَقِيمِ إِرْشَادٌ رُوْحِيٌّ وَتَوْفِيقٌ دَائِمٌ يَسْأَلُهُ الْعَبْدُ فِي كُلِّ مَقَامٍ لِيَثْبُتَ قَلْبُهُ عَلَى الْحَقِّ."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vol-mizan-ur-1",
+          "bookId": "book-al-mizan",
+          "number": 1,
+          "title": "جلد اول — سورۃ الفاتحہ",
+          "language": "ur",
+          "sizeLabel": "1.3 MB offline",
+          "downloadedOffline": false,
+          "chapters": [
+            {
+              "id": "ch-fatiha-ur-1",
+              "number": 1,
+              "title": "سورۃ الفاتحہ کا تعارف اور رحمتِ الٰہی",
+              "arabicTitle": "سورة الفاتحة",
+              "subtitle": "توحید، حمد اور ہدایتِ مستقیم کی روشنی میں",
+              "estimatedMinutes": 7,
+              "footnotes": [
+                {
+                  "id": "fn-ur-1",
+                  "marker": "۱",
+                  "text": "رحمن کا فیض ہر مخلوق کو عام ہے جبکہ رحیم کی رحمت اہلِ ایمان کے لیے دائم اور خاص ہے۔"
+                }
+              ],
+              "blocks": [
+                {
+                  "id": "p-ur-1",
+                  "type": "heading",
+                  "text": "رحمتِ الٰہی کی وسعت اور بندے کی دعا"
+                },
+                {
+                  "id": "p-ur-v1",
+                  "type": "verse",
+                  "text": "شروع اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے۔",
+                  "verseArabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+                  "verseRef": "سورۃ الفاتحہ ۱:۱"
+                },
+                {
+                  "id": "p-ur-2",
+                  "type": "prose",
+                  "text": "ہر بامقصد کام کا آغاز اس ذاتِ گرامی کے نام سے ہوتا ہے جس کی رحمت ہر شے کو محیط ہے۔ جب انسان خلوصِ دل سے حمد اور ربوبیت کا اقرار کرتا ہے تو اس کا باطن اطمینان اور توحید کے نور سے منور ہو جاتا ہے۔",
+                  "footnoteIds": [
+                    "fn-ur-1"
+                  ]
+                },
+                {
+                  "id": "p-ur-3",
+                  "type": "prose",
+                  "text": "صراطِ مستقیم کی دعا صرف ابتدا میں نہیں بلکہ سفرِ حیات کے ہر مرحلے میں ثابت قدمی اور بصیرت کے لیے کی جاتی ہے۔"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vol-mizan-en-2",
+          "bookId": "book-al-mizan",
+          "number": 2,
+          "title": "Volume 2 — Al-Baqarah: Foundations of Faith",
+          "language": "en",
+          "sizeLabel": "1.6 MB offline",
+          "downloadedOffline": false,
+          "chapters": [
+            {
+              "id": "ch-baqarah-1",
+              "number": 1,
+              "title": "Guidance for the God-Conscious",
+              "arabicTitle": "هدى للمتقين",
+              "subtitle": "Opening verses of Surah Al-Baqarah",
+              "estimatedMinutes": 6,
+              "footnotes": [],
+              "blocks": [
+                {
+                  "id": "p-baq-1",
+                  "type": "verse",
+                  "text": "This is the Book in which there is no doubt, a guidance for the God-conscious.",
+                  "verseArabic": "ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ هُدًى لِّلْمُتَّقِينَ",
+                  "verseRef": "Qur’an 2:2"
+                },
+                {
+                  "id": "p-baq-2",
+                  "type": "prose",
+                  "text": "Although the message is offered freely to all humanity, only a receptive heart attentive to truth derives transformative guidance from it. Taqwa describes that luminous watchfulness which preserves clarity of conscience."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-nahj",
+      "titleEn": "Peak of Eloquence",
+      "titleAr": "نهج البلاغة",
+      "titleUr": "نہج البلاغہ",
+      "author": "Imam Ali ibn Abi Talib (compiled by al-Sharif al-Radi)",
+      "authorAr": "الإمام علي بن أبي طالب",
+      "century": "4th c. AH",
+      "category": "Literature",
+      "description": "Timeless sermons, letters of governance, and aphorisms on justice, humility, the unity of God, and inward discipline.",
+      "coverColor": "#1E3446",
+      "coverAccent": "#C9A45A",
+      "languages": [
+        "ar",
+        "ur",
+        "en"
+      ],
+      "addedAt": "2026-12-16",
+      "volumes": [
+        {
+          "id": "vol-nahj-en-1",
+          "bookId": "book-nahj",
+          "number": 1,
+          "title": "Volume 1 — Sermons & Reflections",
+          "language": "en",
+          "sizeLabel": "980 KB offline",
+          "downloadedOffline": true,
+          "chapters": [
+            {
+              "id": "ch-nahj-en-1",
+              "number": 1,
+              "title": "Sermon 1: Knowledge of the Creator",
+              "arabicTitle": "الخطبة الأولى",
+              "subtitle": "Opening meditation on divine transcendence and humility",
+              "estimatedMinutes": 7,
+              "footnotes": [
+                {
+                  "id": "fn-nahj-1",
+                  "marker": "1",
+                  "text": "Transcendence (tanzih) affirms that God is wholly beyond spatial boundaries, composition, or likeness to created beings."
+                }
+              ],
+              "blocks": [
+                {
+                  "id": "p-nahj-1",
+                  "type": "heading",
+                  "text": "The First Principle of Religion"
+                },
+                {
+                  "id": "p-nahj-2",
+                  "type": "prose",
+                  "text": "The foremost in religion is the recognition of Him; the perfection of recognizing Him is to testify to Him; and the perfection of testifying to Him is to affirm His absolute oneness.",
+                  "footnoteIds": [
+                    "fn-nahj-1"
+                  ]
+                },
+                {
+                  "id": "p-nahj-v1",
+                  "type": "verse",
+                  "text": "He is with everything, yet not through physical nearness; distinct from everything, yet not through spatial separation.",
+                  "verseArabic": "مَعَ كُلِّ شَيْءٍ لَا بِمُقَارَنَةٍ، وَغَيْرُ كُلِّ شَيْءٍ لَا بِمُزَايَلَةٍ",
+                  "verseRef": "Nahj al-Balaghah, Sermon 1"
+                },
+                {
+                  "id": "p-nahj-3",
+                  "type": "prose",
+                  "text": "Purity of devotion begins where the intellect surrenders the impulse to confine the Infinite within the measurements of imagination."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vol-nahj-ur-1",
+          "bookId": "book-nahj",
+          "number": 1,
+          "title": "جلد اول — خطبات اور حکمتیں",
+          "language": "ur",
+          "sizeLabel": "840 KB offline",
+          "downloadedOffline": false,
+          "chapters": [
+            {
+              "id": "ch-nahj-ur-1",
+              "number": 1,
+              "title": "خطبہ اول: توحید اور معرفتِ الٰہی",
+              "arabicTitle": "الخطبة الأولى",
+              "subtitle": "توحید اور اخلاص کے بنیادی اصول",
+              "estimatedMinutes": 6,
+              "footnotes": [],
+              "blocks": [
+                {
+                  "id": "p-nahj-ur-1",
+                  "type": "prose",
+                  "text": "دین کی ابتدا معرفتِ الٰہی ہے، معرفت کا کمال تصدیق ہے، اور تصدیق کا کمال توحیدِ خالص ہے۔ ہر وہ شے جسے عقل اپنے محدود پیمانوں سے ناپ لے وہ مخلوق ہے۔"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-ihya",
+      "titleEn": "Revival of the Religious Sciences",
+      "titleAr": "إحياء علوم الدين",
+      "titleUr": "احیاء علوم الدین",
+      "author": "Abu Hamid al-Ghazali",
+      "authorAr": "أبو حامد الغزالي",
+      "century": "5th c. AH",
+      "category": "Theology",
+      "description": "A luminous treatise bridging outer observance and inward sincerity, exploring knowledge, patience, gratitude, and remembrance.",
+      "coverColor": "#3D2B22",
+      "coverAccent": "#D6B16A",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "addedAt": "2026-12-14",
+      "volumes": [
+        {
+          "id": "vol-ihya-en-1",
+          "bookId": "book-ihya",
+          "number": 1,
+          "title": "Volume 1 — The Book of Knowledge",
+          "language": "en",
+          "sizeLabel": "1.2 MB offline",
+          "downloadedOffline": true,
+          "chapters": [
+            {
+              "id": "ch-ihya-en-1",
+              "number": 1,
+              "title": "The Virtue of Beneficial Knowledge",
+              "arabicTitle": "كتاب العلم",
+              "subtitle": "Why humility is the mark of authentic scholarship",
+              "estimatedMinutes": 5,
+              "footnotes": [],
+              "blocks": [
+                {
+                  "id": "p-ihya-1",
+                  "type": "prose",
+                  "text": "Knowledge that illuminates the heart differs from mere ornament of the tongue; the former draws its bearer toward humility and constancy, while the latter feeds vanity and disputation."
+                },
+                {
+                  "id": "p-ihya-2",
+                  "type": "prose",
+                  "text": "The true scholar treats reading as an act of listening across centuries, keeping the mind serene and the judgment measured."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-riyad",
+      "titleEn": "Gardens of the Righteous",
+      "titleAr": "رياض الصالحين",
+      "titleUr": "ریاض الصالحین",
+      "author": "Imam Yahya ibn Sharaf al-Nawawi",
+      "authorAr": "الإمام يحيى بن شرف النووي",
+      "century": "7th c. AH",
+      "category": "Hadith",
+      "description": "Curated prophetic traditions paired with Qur’anic verses on sincerity, mercy, gentleness, truthfulness, and ethical conduct.",
+      "coverColor": "#254238",
+      "coverAccent": "#BFA05F",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "addedAt": "2026-12-12",
+      "volumes": [
+        {
+          "id": "vol-riyad-ar-1",
+          "bookId": "book-riyad",
+          "number": 1,
+          "title": "الجزء الأول — باب الإخلاص",
+          "language": "ar",
+          "sizeLabel": "760 KB offline",
+          "downloadedOffline": false,
+          "chapters": [
+            {
+              "id": "ch-riyad-ar-1",
+              "number": 1,
+              "title": "باب الإخلاص وإحضار النية",
+              "arabicTitle": "باب الإخلاص",
+              "subtitle": "إنما الأعمال بالنيات",
+              "estimatedMinutes": 4,
+              "footnotes": [],
+              "blocks": [
+                {
+                  "id": "p-riyad-1",
+                  "type": "verse",
+                  "text": "وما أمروا إلا ليعبدوا الله مخلصين له الدين حنفاء",
+                  "verseArabic": "وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ حُنَفَاءَ",
+                  "verseRef": "البينة ٥"
+                },
+                {
+                  "id": "p-riyad-2",
+                  "type": "prose",
+                  "text": "الإِخْلَاصُ تَصْفِيَةُ الْعَمَلِ عَنْ كُلِّ شَائِبَةٍ، وَبِهِ تَزْكُو الْأَعْمَالُ الصَّغِيرَةُ فَتَعْظُمُ فِي الْمِيزَانِ."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-seerah",
+      "titleEn": "The Sealed Nectar & Early Seerah Notes",
+      "titleAr": "الرحيق المختوم",
+      "titleUr": "الرحیق المختوم",
+      "author": "Safiur Rahman Mubarakpuri",
+      "century": "14th c. AH",
+      "category": "Seerah",
+      "description": "A lucid historical narrative tracing the life of the Prophet Muhammad (peace be upon him) from Makkah through the civic charter of Madinah.",
+      "coverColor": "#364137",
+      "coverAccent": "#C9A45A",
+      "languages": [
+        "en",
+        "ur"
+      ],
+      "addedAt": "2026-12-10",
+      "volumes": [
+        {
+          "id": "vol-seerah-en-1",
+          "bookId": "book-seerah",
+          "number": 1,
+          "title": "Volume 1 — Makkah to Madinah",
+          "language": "en",
+          "sizeLabel": "1.5 MB offline",
+          "downloadedOffline": false,
+          "chapters": [
+            {
+              "id": "ch-seerah-1",
+              "number": 1,
+              "title": "Trustworthiness in the Early Years",
+              "subtitle": "Character as the foundation of community trust",
+              "estimatedMinutes": 5,
+              "footnotes": [],
+              "blocks": [
+                {
+                  "id": "p-seerah-1",
+                  "type": "prose",
+                  "text": "Long before the first revelation descended in the quiet cave of Hira, the people of Makkah recognized him as al-Sadiq al-Amin — the truthful and the trustworthy. Moral integrity preceded public calling."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-muqaddimah",
+      "titleEn": "The Muqaddimah: Prolegomena to History",
+      "titleAr": "مقدمة ابن خلدون",
+      "titleUr": "مقدمہ ابن خلدون",
+      "author": "Abd al-Rahman Ibn Khaldun",
+      "authorAr": "عبد الرحمن ابن خلدون",
+      "century": "8th c. AH",
+      "category": "History",
+      "description": "A pioneering study of historiography, civilization, social cohesion, education, and the economic rhythms of urban life.",
+      "coverColor": "#4A392C",
+      "coverAccent": "#D2AE6C",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "addedAt": "2026-12-08",
+      "volumes": [
+        {
+          "id": "vol-muq-en-1",
+          "bookId": "book-muqaddimah",
+          "number": 1,
+          "title": "Volume 1 — On Human Civilization",
+          "language": "en",
+          "sizeLabel": "2.1 MB offline",
+          "downloadedOffline": false,
+          "chapters": [
+            {
+              "id": "ch-muq-1",
+              "number": 1,
+              "title": "The Inner Meaning of History",
+              "arabicTitle": "في فضل علم التاريخ",
+              "subtitle": "Critical verification over unexamined narration",
+              "estimatedMinutes": 6,
+              "footnotes": [],
+              "blocks": [
+                {
+                  "id": "p-muq-1",
+                  "type": "prose",
+                  "text": "On the surface history appears to be no more than reporting past events; in its inner meaning it calls for subtle theory, careful verification, and deep knowledge of the causes of social change."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-shifa",
+      "titleEn": "On the Unity of Intellect and Being",
+      "titleAr": "الإشارات والتنبيهات",
+      "titleUr": "الاشارات والتنبیہات",
+      "author": "Abu Ali Ibn Sina (Avicenna)",
+      "century": "5th c. AH",
+      "category": "Philosophy",
+      "description": "Concise philosophical remarks on logic, metaphysics, the Necessary Existent, and contemplative awareness.",
+      "coverColor": "#2B3640",
+      "coverAccent": "#C5A25C",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "addedAt": "2026-12-05",
+      "volumes": [
+        {
+          "id": "vol-shifa-en-1",
+          "bookId": "book-shifa",
+          "number": 1,
+          "title": "Volume 1 — Metaphysics & Contemplation",
+          "language": "en",
+          "sizeLabel": "890 KB offline",
+          "downloadedOffline": false,
+          "chapters": [
+            {
+              "id": "ch-shifa-1",
+              "number": 1,
+              "title": "The Necessary Existent",
+              "subtitle": "Distinguishing contingent beings from self-subsisting reality",
+              "estimatedMinutes": 6,
+              "footnotes": [],
+              "blocks": [
+                {
+                  "id": "p-shifa-1",
+                  "type": "prose",
+                  "text": "Every contingent thing requires a cause outside itself to incline it toward existence rather than non-existence. The chain of contingency terminates in One whose essence is existence itself."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-bidayat",
+      "titleEn": "The Distinguished Jurist’s Primer",
+      "titleAr": "بداية المجتهد",
+      "titleUr": "بدایۃ المجتہد",
+      "author": "Ibn Rushd (Averroes)",
+      "century": "6th c. AH",
+      "category": "Fiqh",
+      "description": "A fair-minded comparative manual outlining points of agreement and reasoned scholarly difference across classical schools of jurisprudence.",
+      "coverColor": "#28453B",
+      "coverAccent": "#C8A763",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "addedAt": "2026-12-02",
+      "volumes": [
+        {
+          "id": "vol-bid-en-1",
+          "bookId": "book-bidayat",
+          "number": 1,
+          "title": "Volume 1 — Principles of Legal Reasoning",
+          "language": "en",
+          "sizeLabel": "1.1 MB offline",
+          "downloadedOffline": false,
+          "chapters": [
+            {
+              "id": "ch-bid-1",
+              "number": 1,
+              "title": "Etiquette of Scholarly Disagreement",
+              "subtitle": "Understanding the causes behind juristic divergence",
+              "estimatedMinutes": 5,
+              "footnotes": [],
+              "blocks": [
+                {
+                  "id": "p-bid-1",
+                  "type": "prose",
+                  "text": "Where jurists differ in good faith, their disagreement arises from transparent interpretive principles: lexical nuance, strength of transmission, or weighing competing analogies."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
