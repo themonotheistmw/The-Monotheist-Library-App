@@ -112,3 +112,16 @@ test('buildCitationText formats clean scholarly citation', () => {
   assert.ok(cited.includes('"Mercy precedes wrath."'));
   assert.ok(cited.includes('Garden of Mercy, by Al-Khatib'));
 });
+
+
+test('normalizeSmartText folds Arabic presentation-form ligatures and keeps mixed-script search usable', () => {
+  // U+FEFB is the Arabic ligature lam-alif isolated form.
+  assert.equal(normalizeSmartText('\uFEFB', true), normalizeSmartText('لا', true));
+  assert.equal(normalizeSmartText('﷽', true), normalizeSmartText('بسم الله الرحمن الرحيم', true));
+  assert.equal(normalizeSmartText('  MERCY   رحمة  ', false), 'mercy رحمة');
+});
+
+test('search normalization treats Urdu and Arabic presentation variants consistently', () => {
+  assert.equal(normalizeSmartText('ﮐﺘﺎﺏ', true), normalizeSmartText('کتاب', true));
+  assert.equal(normalizeSmartText('ﻻ إِلَٰهَ إِلَّا اللَّٰهُ', true), normalizeSmartText('لا اله الا الله', true));
+});
