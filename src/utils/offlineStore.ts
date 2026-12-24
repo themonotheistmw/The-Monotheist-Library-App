@@ -107,15 +107,29 @@ export function migrateReaderRecord(
     books?: Array<{ volumes?: Array<{ id: string; downloadedOffline?: boolean }> }>;
   };
 
-  const lastRead = input.lastRead !== undefined ? input.lastRead : defaults.lastRead;
-  const progressByBook: Record<string, ReadingProgress> = {
-    ...(defaults.progressByBook ?? {}),
-    ...(input.progressByBook && typeof input.progressByBook === 'object' && !Array.isArray(input.progressByBook)
-      ? input.progressByBook
-      : {}),
-  };
+  // Remove only the fixed demo records shipped by the earlier starter state.
+  // User-created records use timestamp-based IDs and are preserved.
+  const isUserRecord = (item: unknown): boolean =>
+    Boolean(item && typeof item === 'object' && !String((item as { id?: unknown }).id ?? '').includes('-seed-'));
+  const bookmarks = Array.isArray(input.bookmarks) ? input.bookmarks.filter(isUserRecord) : defaults.bookmarks;
+  const highlights = Array.isArray(input.highlights) ? input.highlights.filter(isUserRecord) : defaults.highlights;
+  const notes = Array.isArray(input.notes) ? input.notes.filter(isUserRecord) : defaults.notes;
 
-  // Backfill per-book progress from legacy single lastRead when upgrading from v1
+  const seededProgressTimestamp = '2026-12-23T11:20:00.000Z';
+  const lastRead =
+    input.lastRead && input.lastRead.updatedAt !== seededProgressTimestamp
+      ? input.lastRead
+      : defaults.lastRead;
+  const progressByBook: Record<string, ReadingProgress> = { ...(defaults.progressByBook ?? {}) };
+  if (input.progressByBook && typeof input.progressByBook === 'object' && !Array.isArray(input.progressByBook)) {
+    for (const [bookId, progress] of Object.entries(input.progressByBook)) {
+      if (progress && progress.updatedAt !== seededProgressTimestamp) {
+        progressByBook[bookId] = progress;
+      }
+    }
+  }
+
+  // Backfill per-book progress from legacy single lastRead when upgrading from v1.
   if (lastRead && lastRead.bookId && !progressByBook[lastRead.bookId]) {
     progressByBook[lastRead.bookId] = lastRead;
   }
@@ -132,17 +146,23 @@ export function migrateReaderRecord(
 
   return {
     schemaVersion: STORE_SCHEMA_VERSION,
-    bookmarks: Array.isArray(input.bookmarks) ? input.bookmarks : defaults.bookmarks,
-    highlights: Array.isArray(input.highlights) ? input.highlights : defaults.highlights,
-    notes: Array.isArray(input.notes) ? input.notes : defaults.notes,
+    bookmarks,
+    highlights,
+    notes,
     lastRead,
     progressByBook,
     progressByChapter:
       input.progressByChapter && typeof input.progressByChapter === 'object' && !Array.isArray(input.progressByChapter)
         ? Object.fromEntries(
-            Object.entries(input.progressByChapter).filter(
-              ([, value]) => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100
-            )
+            Object.entries(input.progressByChapter).filter(([chapterId, value]) => {
+              if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100) return false;
+              const seededValues: Record<string, number> = {
+                'ch-fatiha-1': 42,
+                'ch-fatiha-ar-1': 65,
+                'ch-nahj-en-1': 18,
+              };
+              return seededValues[chapterId] !== value;
+            })
           )
         : defaults.progressByChapter,
     offlineVolumeIds: offlineVolumeIds ?? defaults.offlineVolumeIds,
