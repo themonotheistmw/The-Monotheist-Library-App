@@ -194,7 +194,7 @@ export function SettingsScreen({
       >
         <div className="space-y-4">
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-            This resets your bookmarks, highlights, study notes, reading progress, offline selections, and preferences back to the default sample state on this device.
+            This clears your bookmarks, highlights, study notes, reading progress, offline selections, and reading preferences from this device. The library catalogue remains available, and your personal reading workspace will be empty.
           </p>
           <div className="flex justify-end gap-2">
             <button
@@ -213,7 +213,7 @@ export function SettingsScreen({
               className="min-h-[44px] px-4 rounded-xl text-sm font-medium text-white cursor-pointer"
               style={{ backgroundColor: 'var(--danger)' }}
             >
-              Yes, Reset Data
+              Yes, Clear Data
             </button>
           </div>
         </div>
