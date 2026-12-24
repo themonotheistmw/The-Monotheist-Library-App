@@ -13,7 +13,6 @@ on:
       - "vite.config.ts"
       - "package.json"
       - "bun.lock"
-      - "android/**"
       - "app/**"
       - "*.gradle.kts"
       - "gradle.properties"
@@ -40,8 +39,8 @@ jobs:
       - name: Build web application for embedded Android assets
         run: |
           bun run build
-          mkdir -p android/app/src/main/assets/www
-          cp -R dist/. android/app/src/main/assets/www/
+          mkdir -p app/src/main/assets/www
+          cp -R dist/. app/src/main/assets/www/
 
       - name: Set up Java
         uses: actions/setup-java@v4
