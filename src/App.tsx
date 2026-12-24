@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { NavShell } from './components/NavShell';
-import { getCatalogBooks, getInitialOfflineVolumeIds } from './data/catalog';
+import { getCatalogBooks } from './data/catalog';
 import { SEED_LIBRARY_STATE } from './data/seedLibrary';
 import { BookDetailsScreen } from './screens/BookDetailsScreen';
 import { HomeScreen } from './screens/HomeScreen';
@@ -29,15 +29,16 @@ import {
 } from './utils/offlineStore';
 
 function getDefaultRecord(): Omit<PersistedReaderRecord, 'schemaVersion' | 'updatedAt'> {
-  const catalogBooks = getCatalogBooks();
   return {
-    bookmarks: SEED_LIBRARY_STATE.bookmarks,
-    highlights: SEED_LIBRARY_STATE.highlights,
-    notes: SEED_LIBRARY_STATE.notes,
-    lastRead: SEED_LIBRARY_STATE.lastRead,
-    progressByBook: SEED_LIBRARY_STATE.progressByBook,
-    progressByChapter: SEED_LIBRARY_STATE.progressByChapter,
-    offlineVolumeIds: getInitialOfflineVolumeIds(catalogBooks),
+    // A new installation starts with a clean personal workspace.
+    // Sample annotations/progress remain available in seedLibrary.ts for fixtures only.
+    bookmarks: [],
+    highlights: [],
+    notes: [],
+    lastRead: null,
+    progressByBook: {},
+    progressByChapter: {},
+    offlineVolumeIds: [],
   };
 }
 
@@ -49,7 +50,7 @@ function hydrateWithCatalog(
   const offlineSet = new Set(
     record && Array.isArray(record.offlineVolumeIds)
       ? record.offlineVolumeIds
-      : getInitialOfflineVolumeIds(catalogBooks)
+      : []
   );
 
   const books = catalogBooks.map((book) => ({
@@ -66,12 +67,12 @@ function hydrateWithCatalog(
   return {
     schemaVersion: STORE_SCHEMA_VERSION,
     books,
-    bookmarks: record?.bookmarks ?? SEED_LIBRARY_STATE.bookmarks,
-    highlights: record?.highlights ?? SEED_LIBRARY_STATE.highlights,
-    notes: record?.notes ?? SEED_LIBRARY_STATE.notes,
-    lastRead: record?.lastRead !== undefined ? record.lastRead : SEED_LIBRARY_STATE.lastRead,
-    progressByBook: record?.progressByBook ?? SEED_LIBRARY_STATE.progressByBook,
-    progressByChapter: record?.progressByChapter ?? SEED_LIBRARY_STATE.progressByChapter,
+    bookmarks: record?.bookmarks ?? [],
+    highlights: record?.highlights ?? [],
+    notes: record?.notes ?? [],
+    lastRead: record?.lastRead !== undefined ? record.lastRead : null,
+    progressByBook: record?.progressByBook ?? {},
+    progressByChapter: record?.progressByChapter ?? {},
     settings: resolvedSettings,
   };
 }
@@ -108,13 +109,7 @@ export default function App() {
         book.volumes.filter((v) => v.downloadedOffline)
       );
 
-      // Populate IndexedDB volume store on first visit or after legacy migration
-      if (cachedBytes === 0 && offlineVolumes.length > 0) {
-        const syncedBytes = await syncOfflineVolumesInDb(offlineVolumes);
-        if (!cancelled) setCachedOfflineBytes(syncedBytes);
-      } else {
-        setCachedOfflineBytes(cachedBytes);
-      }
+      setCachedOfflineBytes(cachedBytes);
 
       if (!cancelled) {
         setDbReady(true);
@@ -659,7 +654,7 @@ export default function App() {
             const syncedBytes = await syncOfflineVolumesInDb(defaultOfflineVols);
             setCachedOfflineBytes(syncedBytes);
             await saveReaderRecordToDb(extractReaderRecord(reset));
-            notify('Local data reset to defaults.');
+            notify('Local data cleared. Your library is ready for a fresh start.');
           }}
         />
       )}

@@ -154,3 +154,49 @@ test('computeCachedVolumesBytes counts UTF-8 size across multilingual volumes', 
   assert.ok(totalSize > singleSize);
   assert.equal(computeCachedVolumesBytes([]), 0);
 });
+
+
+test('migrateReaderRecord removes only the former starter annotations and progress', () => {
+  const seeded = {
+    bookmarks: [
+      { id: 'bm-seed-1', bookId: 'book-demo' },
+      { id: 'bm-1700000000000', bookId: 'book-user' },
+    ],
+    highlights: [{ id: 'hl-seed-1' }, { id: 'hl-1700000000001' }],
+    notes: [{ id: 'note-seed-1' }, { id: 'note-1700000000002' }],
+    lastRead: {
+      bookId: 'book-al-mizan',
+      volumeId: 'vol-mizan-en-1',
+      chapterId: 'ch-fatiha-1',
+      paragraphIndex: 2,
+      percent: 42,
+      language: 'en',
+      updatedAt: '2026-12-23T11:20:00.000Z',
+    },
+    progressByBook: {
+      'book-al-mizan': {
+        bookId: 'book-al-mizan',
+        volumeId: 'vol-mizan-en-1',
+        chapterId: 'ch-fatiha-1',
+        paragraphIndex: 2,
+        percent: 42,
+        language: 'en',
+        updatedAt: '2026-12-23T11:20:00.000Z',
+      },
+    },
+    progressByChapter: {
+      'ch-fatiha-1': 42,
+      'ch-fatiha-ar-1': 65,
+      'ch-nahj-en-1': 18,
+      'ch-user': 37,
+    },
+  };
+
+  const migrated = migrateReaderRecord(seeded, DEFAULTS);
+  assert.deepEqual(migrated.bookmarks.map((item) => item.id), ['bm-1700000000000']);
+  assert.deepEqual(migrated.highlights.map((item) => item.id), ['hl-1700000000001']);
+  assert.deepEqual(migrated.notes.map((item) => item.id), ['note-1700000000002']);
+  assert.equal(migrated.lastRead, null);
+  assert.deepEqual(migrated.progressByBook, {});
+  assert.deepEqual(migrated.progressByChapter, { 'ch-user': 37 });
+});

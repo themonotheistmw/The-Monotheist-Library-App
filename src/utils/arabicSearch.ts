@@ -12,7 +12,8 @@ import type {
  * vocalization marks or orthographic differences.
  */
 export function normalizeSmartText(input: string, smartArabicUrdu: boolean): string {
-  const lowered = input.toLowerCase();
+  // NFKC also folds Arabic presentation forms and compatibility ligatures for search.
+  const lowered = input.toLowerCase().normalize('NFKC');
   if (!smartArabicUrdu) {
     return lowered.replace(/\s+/g, ' ').trim();
   }
