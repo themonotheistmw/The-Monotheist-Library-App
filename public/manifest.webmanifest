@@ -1,0 +1,11 @@
+{
+  "name": "The Monotheist Library",
+  "short_name": "Monotheist Library",
+  "description": "A Unicode scholarly library for Arabic, Urdu and English reading.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f5ee",
+  "theme_color": "#f8f5ee",
+  "lang": "en"
+}
