@@ -43,22 +43,46 @@ export function savePrefsToLocalStorage(settings: ReaderSettings): void {
   }
 }
 
+function validateReaderSettings(
+  value: unknown,
+  fallback: ReaderSettings
+): ReaderSettings {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return fallback;
+  const candidate = value as Partial<ReaderSettings>;
+  const fontSize = Number(candidate.fontSizePx);
+  const lineHeight = Number(candidate.urduLineHeight);
+  return {
+    theme:
+      candidate.theme === 'day' || candidate.theme === 'sepia' || candidate.theme === 'night'
+        ? candidate.theme
+        : fallback.theme,
+    fontSizePx: Number.isFinite(fontSize)
+      ? Math.min(28, Math.max(15, fontSize))
+      : fallback.fontSizePx,
+    urduLineHeight: Number.isFinite(lineHeight)
+      ? Math.min(3, Math.max(1.9, lineHeight))
+      : fallback.urduLineHeight,
+    smartSearchEnabled:
+      typeof candidate.smartSearchEnabled === 'boolean'
+        ? candidate.smartSearchEnabled
+        : fallback.smartSearchEnabled,
+  };
+}
+
 export function loadPrefsFromLocalStorage(fallback: ReaderSettings): ReaderSettings {
   try {
     if (typeof localStorage === 'undefined') return fallback;
     const raw = localStorage.getItem(PREFS_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<ReaderSettings>;
-      return { ...fallback, ...parsed };
-    }
-    // Check legacy keys for saved reader theme/font preferences
+    if (raw) return validateReaderSettings(JSON.parse(raw), fallback);
+
+    // Check legacy keys for saved reader theme/font preferences.
     const legacy = localStorage.getItem(LEGACY_V2_KEY) ?? localStorage.getItem(LEGACY_V1_KEY);
     if (legacy) {
-      const parsed = JSON.parse(legacy) as { settings?: Partial<ReaderSettings> };
-      if (parsed.settings) return { ...fallback, ...parsed.settings };
+      const parsed = JSON.parse(legacy) as { settings?: unknown };
+      if (parsed.settings) return validateReaderSettings(parsed.settings, fallback);
     }
   } catch {
-    // Ignore parse / storage restrictions
+    // Ignore malformed or unavailable storage and retain safe defaults.
   }
   return fallback;
 }
@@ -86,7 +110,9 @@ export function migrateReaderRecord(
   const lastRead = input.lastRead !== undefined ? input.lastRead : defaults.lastRead;
   const progressByBook: Record<string, ReadingProgress> = {
     ...(defaults.progressByBook ?? {}),
-    ...(input.progressByBook ?? {}),
+    ...(input.progressByBook && typeof input.progressByBook === 'object' && !Array.isArray(input.progressByBook)
+      ? input.progressByBook
+      : {}),
   };
 
   // Backfill per-book progress from legacy single lastRead when upgrading from v1
@@ -112,8 +138,12 @@ export function migrateReaderRecord(
     lastRead,
     progressByBook,
     progressByChapter:
-      input.progressByChapter && typeof input.progressByChapter === 'object'
-        ? input.progressByChapter
+      input.progressByChapter && typeof input.progressByChapter === 'object' && !Array.isArray(input.progressByChapter)
+        ? Object.fromEntries(
+            Object.entries(input.progressByChapter).filter(
+              ([, value]) => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100
+            )
+          )
         : defaults.progressByChapter,
     offlineVolumeIds: offlineVolumeIds ?? defaults.offlineVolumeIds,
     updatedAt: typeof input.updatedAt === 'string' ? input.updatedAt : new Date().toISOString(),
