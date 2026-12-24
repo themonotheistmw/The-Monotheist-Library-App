@@ -109,10 +109,7 @@ export default function App() {
         book.volumes.filter((v) => v.downloadedOffline)
       );
 
-      // Reconcile the cache even when the selected list is empty; otherwise
-      // stale offline volumes can survive a reset or an older app version.
-      const syncedBytes = await syncOfflineVolumesInDb(offlineVolumes);
-      if (!cancelled) setCachedOfflineBytes(syncedBytes);
+      setCachedOfflineBytes(cachedBytes);
 
       if (!cancelled) {
         setDbReady(true);
