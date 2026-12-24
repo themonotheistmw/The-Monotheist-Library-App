@@ -66,3 +66,12 @@ Set `NODE_ENV=production` and provide the platform's `PORT`. Use HTTPS in produc
 ## Project boundaries
 
 This repository represents **The Monotheist Library**. It is separate from The Monotheist Studio and The Monotheist main website.
+
+
+## Android test build
+
+The repository includes a lightweight Android WebView wrapper that packages the same Vite production build as local app assets. The wrapper serves those assets through AndroidX WebViewAssetLoader (an HTTPS-style local origin), allowing browser storage APIs such as IndexedDB to work without a remote website.
+
+To create a test APK, open **Actions → Android test APK → Run workflow**, or push a change to the Android app or web source paths. Download the `the-monotheist-library-android-test` artifact from the successful workflow run. It is a debug/test APK, not a Play Store release; it is not signed with a production release key.
+
+The Android package ID is `com.monotheistmw.library.test` for debug builds. The app's web content is bundled, so the reader shell does not require a hosted website. Third-party Google Fonts still require internet access, and any feature that depends on a server-side API will not be available unless configured separately.
